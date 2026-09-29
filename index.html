@@ -46,7 +46,7 @@
   <p>A language-learning adventure for Kannada, Marathi &amp; Tamil</p>
 </header>
 <main>
-  <p class="updated"><em>Last updated: 2026-09-27</em></p>
+  <p class="updated"><em>Last updated: 2026-09-28</em></p>
 
   <p>Verago ("the app") is built by Kiran Sridhar. This policy explains what
   information the app does and does not collect. Keeping it short on purpose —
@@ -91,18 +91,30 @@
   <h2>Microphone &amp; speech recognition</h2>
   <p>Voice Practice, and the optional 🎤 “Say it” buttons in battles,
   conversations and sentence lessons, listen to you saying a word or sentence
-  and check whether it was understood. To turn speech into text it uses
-  <strong>your device's own speech-recognition service</strong> — Apple's on
-  iOS, Google's on Android. That means:</p>
+  and check whether it was understood. How your speech is turned into text
+  depends on your phone:</p>
   <ul>
-    <li>Your audio is processed by that service, which <strong>may transmit it
-    to Apple or Google</strong> for transcription, exactly as system dictation
-    does. Their handling is governed by their own privacy policies.</li>
-    <li><strong>The developer never receives your audio or your
-    transcript.</strong> The pronunciation score is computed on your device
-    and then discarded.</li>
-    <li>No recording is stored on the device after scoring, and none is ever
-    uploaded to us.</li>
+    <li><strong>Android:</strong> the app uses your device's own
+    speech-recognition service (Google's), which may transmit the audio to
+    Google for transcription, exactly as system dictation does.</li>
+    <li><strong>iPhone and iPad:</strong> Apple's speech recognizer does not
+    offer Kannada, Marathi or Tamil to apps, so the app records only the few
+    seconds after you tap 🎤 and sends that clip over an encrypted connection
+    to the app's server (Supabase), which passes it straight to
+    <strong>Google Cloud Speech-to-Text</strong> and returns the text. English
+    answers on iPhone still use Apple's own recognizer.</li>
+  </ul>
+  <p>In every case:</p>
+  <ul>
+    <li>The clip is used only to produce the transcript for that one answer.
+    <strong>Neither the app's server nor the developer stores your audio or
+    your transcript</strong>, and nothing is linked to your account. Google
+    processes it under its Cloud Speech-to-Text terms, which do not keep the
+    audio unless a developer opts in to data logging (this app does
+    not).</li>
+    <li>The pronunciation score is computed on your device and then
+    discarded.</li>
+    <li>No recording is kept on the device after scoring.</li>
   </ul>
   <p>The app requests microphone and speech-recognition permission the first
   time you open Voice Practice or tap a 🎤 button. You can decline or revoke it at any time in
